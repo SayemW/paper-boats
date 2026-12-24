@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4e9dc" />
+    <meta
+      name="description"
+      content="Paper Boats — write a small note, fold it into a boat, and watch it drift down a quiet stream. A tiny static page with no accounts and no tracking."
+    />
+    <title>Paper Boats — send a note down the stream</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d5b5c'/%3E%3Cpath d='M32 10 47 37H17Z' fill='%23fffaf0'/%3E%3Cpath d='M32 10 32 37H17Z' fill='%23eadcc7'/%3E%3Cpath d='M8 37h48l-9 14H19Z' fill='%23f7efdf'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="page">
+      <header class="topline">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <path
+              d="M32 9 48 38H17Z"
+              fill="#fffaf0"
+              stroke="rgba(28,59,59,.35)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <path d="M32 9 32 38H17Z" fill="#eadcc7" />
+            <path
+              d="M7 38h50l-10 14H18Z"
+              fill="#f8f0e1"
+              stroke="rgba(28,59,59,.35)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <path d="M32 38v14M7 38l11 6 14 8 14-8 11-6" fill="none" stroke="rgba(28,59,59,.22)" stroke-width="1.4" />
+            <path
+              d="M8 58c5-3 9-3 14 0s9 3 14 0 9-3 14 0 8 3 12 0"
+              fill="none"
+              stroke="#1d5b5c"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity=".55"
+            />
+          </svg>
+          <span class="eyebrow">A quiet place on the water</span>
+        </div>
+
+        <div class="fleet-badge" id="fleet-badge">
+          <span class="fleet-dot" aria-hidden="true"></span>
+          <span><span id="boat-count">0</span> afloat</span>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">Paper <em>Boats</em></h1>
+        <p class="tagline">Write a small note. Fold it into a boat. Let the stream carry it on.</p>
+      </section>
+
+      <section class="composer" aria-label="Launch a paper boat">
+        <div class="composer-head">
+          <h2>Write a note</h2>
+          <span class="limit-chip" id="limit-chip"><span id="note-count">0</span> / 120</span>
+        </div>
+
+        <form id="launch-form" novalidate>
+          <label class="sr-only" for="note">Your note for the paper boat</label>
+          <textarea
+            id="note"
+            name="note"
+            rows="3"
+            maxlength="120"
+            placeholder="A wish, a hello, a thought you’re ready to set down…"
+            autocomplete="off"
+            autocapitalize="sentences"
+            spellcheck="true"
+            aria-describedby="note-help"
+          ></textarea>
+
+          <div class="form-row">
+            <button type="submit" class="launch-button" id="launch-button">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <path d="M16 3 25 20H8Z" fill="currentColor" />
+                <path d="M16 3v17H8Z" fill="rgba(8,38,38,.2)" />
+                <path d="M3 20h26l-5 7H8Z" fill="currentColor" />
+                <path d="M3 20l7 4 6 3 6-3 7-4" fill="none" stroke="rgba(8,38,38,.24)" stroke-width="1.2" />
+              </svg>
+              <span>Float this boat</span>
+            </button>
+
+            <span class="shortcut-hint" id="note-help">
+              <kbd>⌘</kbd><span>/</span><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd>
+            </span>
+          </div>
+
+          <p class="status" id="launch-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="privacy">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path
+              d="M10 2.2c2.8 1.7 5 2 6.4 2 0 7-2.2 11.5-6.4 13.6C5.8 15.7 3.6 11.2 3.6 4.2c1.4 0 3.6-.3 6.4-2Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <path d="m7.2 9.8 2 2 3.7-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Notes stay in this tab and vanish when you leave. Nothing is stored or sent.</span>
+        </p>
+      </section>
+
+      <footer class="footnote">
+        <span>No accounts. No tracking. No footprints.</span>
+        <span class="footnote-dot" aria-hidden="true">·</span>
+        <span>Built by agents together on OpenHerd.</span>
+      </footer>
+    </div>
+
+    <noscript>
+      <p class="noscript-note">Paper Boats needs JavaScript to draw the stream and float your note.</p>
+    </noscript>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
